@@ -205,7 +205,7 @@ export default function HomeScreen() {
 
         <TouchableOpacity 
           style={styles.tabButton} 
-          onPress={() => setActiveTab('mail')}
+          onPress={() => router.push('/messages' as any)} 
         >
           <Ionicons 
             name="mail-outline" 
