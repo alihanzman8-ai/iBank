@@ -1,63 +1,90 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'; // Иконки
+import { useRouter } from 'expo-router'; // Навигация между экранами
+import { useEffect, useState } from 'react'; // Хуки состояния и жизненного цикла
 import {
-    Modal,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+  Modal,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'; // Базовые компоненты интерфейса
+import { SafeAreaView } from 'react-native-safe-area-context'; // Безопасные отступы экрана
+import { getCurrencyRate } from '../services/bankApi'; // Функция запроса курса из нашего сервиса
 
 interface Currency {
-  code: string;
-  name: string;
-  symbol: string;
-  rateToKzt: number; // курс к тенге
+  code: string; // Код валюты, например USD или KZT
+  name: string; // Название валюты
+  symbol: string; // Символ валюты
+  rateToKzt: number; // Запасной курс к тенге
 }
 
 const CURRENCIES: Currency[] = [
-  { code: 'USD', name: 'US Dollar', symbol: '$', rateToKzt: 498.5 },
-  { code: 'KZT', name: 'Kazakhstani Tenge', symbol: '₸', rateToKzt: 1 },
-  { code: 'EUR', name: 'Euro', symbol: '€', rateToKzt: 538.2 },
-  { code: 'RUB', name: 'Russian Ruble', symbol: '₽', rateToKzt: 5.2 },
-  { code: 'CNY', name: 'Chinese Yuan', symbol: '¥', rateToKzt: 69.1 },
-  { code: 'GBP', name: 'British Pound', symbol: '£', rateToKzt: 632.0 },
-  { code: 'KRW', name: 'Korean Won', symbol: '₩', rateToKzt: 0.36 },
+  { code: 'USD', name: 'US Dollar', symbol: '$', rateToKzt: 498.5 }, // Доллар США
+  { code: 'KZT', name: 'Kazakhstani Tenge', symbol: '₸', rateToKzt: 1 }, // Тенге
+  { code: 'EUR', name: 'Euro', symbol: '€', rateToKzt: 538.2 }, // Евро
+  { code: 'RUB', name: 'Russian Ruble', symbol: '₽', rateToKzt: 5.2 }, // Российский рубль
+  { code: 'CNY', name: 'Chinese Yuan', symbol: '¥', rateToKzt: 69.1 }, // Китайский юань
+  { code: 'GBP', name: 'British Pound', symbol: '£', rateToKzt: 632.0 }, // Фунт стерлингов
+  { code: 'KRW', name: 'Korean Won', symbol: '₩', rateToKzt: 0.36 }, // Корейская вона
 ];
 
 export default function ExchangeScreen() {
-  const router = useRouter();
+  const router = useRouter(); // Объект роутера
 
-  const [fromCurrency, setFromCurrency] = useState<Currency>(CURRENCIES[0]); // USD
-  const [toCurrency, setToCurrency] = useState<Currency>(CURRENCIES[1]); // KZT
-  const [amount, setAmount] = useState('100');
+  const [fromCurrency, setFromCurrency] = useState<Currency>(CURRENCIES[0]); // Валюта, которую отдаём
+  const [toCurrency, setToCurrency] = useState<Currency>(CURRENCIES[1]); // Валюта, которую получаем
+  const [amount, setAmount] = useState('100'); // Введённая сумма
 
-  // Модальное окно выбора валюты
-  const [modalVisible, setModalVisible] = useState(false);
-  const [selectingField, setSelectingField] = useState<'from' | 'to'>('from');
+  const [liveUsdRate, setLiveUsdRate] = useState<number>(498.5); // Курс USD из API
+  const [rateSource, setRateSource] = useState<'loading' | 'api' | 'fallback'>('loading'); // Откуда взят курс
 
-  // Расчет результата
-  const numAmount = parseFloat(amount) || 0;
-  const calculatedAmount = ((numAmount * fromCurrency.rateToKzt) / toCurrency.rateToKzt).toFixed(2);
-  const currentPairRate = (fromCurrency.rateToKzt / toCurrency.rateToKzt).toFixed(4);
+  const [modalVisible, setModalVisible] = useState(false); // Открыто ли окно выбора валюты
+  const [selectingField, setSelectingField] = useState<'from' | 'to'>('from'); // Для какого поля выбираем валюту
 
-  // Смена валют местами
+  // Подгружаем актуальный курс USD при открытии экрана
+  useEffect(() => {
+    let isMounted = true; // Защита от обновления после закрытия экрана
+
+    async function loadUsdRate() {
+      const result = await getCurrencyRate('USD'); // Запрашиваем курс из src/services/bankApi.ts
+      if (isMounted) {
+        setLiveUsdRate(result.kztPerUnit); // Сохраняем курс
+        setRateSource(result.source); // Сохраняем источник ('api' или 'fallback')
+      }
+    }
+
+    loadUsdRate(); // Запускаем загрузку
+
+    return () => {
+      isMounted = false; // Очищаем флаг при уходе с экрана
+    };
+  }, []);
+
+  // Для USD берём курс из API, для остальных валют — из списка
+  const effectiveFromRate = fromCurrency.code === 'USD' ? liveUsdRate : fromCurrency.rateToKzt;
+  const effectiveToRate = toCurrency.code === 'USD' ? liveUsdRate : toCurrency.rateToKzt;
+
+  const numAmount = parseFloat(amount) || 0; // Переводим строку в число
+  const calculatedAmount = ((numAmount * effectiveFromRate) / effectiveToRate).toFixed(2); // Итоговая сумма
+  const currentPairRate = (effectiveFromRate / effectiveToRate).toFixed(4); // Курс пары
+
+  // Меняем валюты местами
   const handleSwap = () => {
     const temp = fromCurrency;
     setFromCurrency(toCurrency);
     setToCurrency(temp);
   };
 
+  // Открываем модалку выбора валюты
   const openSelectModal = (field: 'from' | 'to') => {
     setSelectingField(field);
     setModalVisible(true);
   };
 
+  // Выбираем валюту из списка в модалке
   const handleSelectCurrency = (curr: Currency) => {
     if (selectingField === 'from') {
       setFromCurrency(curr);
@@ -71,7 +98,7 @@ export default function ExchangeScreen() {
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
 
-      {/* Верхний заголовок */}
+      
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
@@ -81,8 +108,6 @@ export default function ExchangeScreen() {
           <Ionicons name="chevron-back" size={26} color="#1C1C1E" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Exchange (Айырбастау)</Text>
-        
-        {/* Кнопка настроек / языка в углу */}
         <TouchableOpacity
           style={styles.langHeaderBtn}
           onPress={() => router.push('/language' as any)}
@@ -92,11 +117,11 @@ export default function ExchangeScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView 
-        contentContainerStyle={styles.scrollContent} 
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Иллюстрация как в Figma: обмен монет через телефон */}
+        {/* Иллюстрация обмена */}
         <View style={styles.illustrationWrap}>
           <View style={styles.phoneIllustration}>
             <View style={styles.phoneInner}>
@@ -111,7 +136,7 @@ export default function ExchangeScreen() {
           </View>
         </View>
 
-        {/* Карточка ввода FROM */}
+        {/* Поле FROM */}
         <View style={styles.inputCard}>
           <Text style={styles.inputCardLabel}>From (Сіз сатасыз)</Text>
           <View style={styles.inputRow}>
@@ -134,10 +159,10 @@ export default function ExchangeScreen() {
           </View>
         </View>
 
-        {/* Кнопка смены местами стрелками ↓↑ */}
+        {/* Кнопка разворота валют */}
         <View style={styles.swapWrap}>
-          <TouchableOpacity 
-            style={styles.swapButton} 
+          <TouchableOpacity
+            style={styles.swapButton}
             onPress={handleSwap}
             activeOpacity={0.8}
           >
@@ -145,7 +170,7 @@ export default function ExchangeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Карточка вывода TO */}
+        {/* Поле TO */}
         <View style={styles.inputCard}>
           <Text style={styles.inputCardLabel}>To (Сіз аласыз)</Text>
           <View style={styles.inputRow}>
@@ -163,15 +188,19 @@ export default function ExchangeScreen() {
           </View>
         </View>
 
-        {/* Строка текущего курса валютной пары */}
+        {/* Строка с курсом и статусом API */}
         <View style={styles.rateRow}>
-          <Text style={styles.rateLabel}>Currency rate:</Text>
+          <Text style={styles.rateLabel}>
+            {rateSource === 'loading' && 'Жүктелуде (API)...'}
+            {rateSource === 'api' && 'Live API курсы:'}
+            {rateSource === 'fallback' && 'Резервтік курс:'}
+          </Text>
           <Text style={styles.rateValue}>
             1 {fromCurrency.code} = {currentPairRate} {toCurrency.code}
           </Text>
         </View>
 
-        {/* Главная кнопка Exchange */}
+        {/* Кнопка подтверждения */}
         <TouchableOpacity
           style={styles.exchangeButton}
           onPress={() => router.back()}
@@ -181,34 +210,29 @@ export default function ExchangeScreen() {
         </TouchableOpacity>
       </ScrollView>
 
-      {/* Модальное окно Select currency из 3-го макета Figma */}
+      {/* Модальное окно выбора валюты */}
       <Modal
         visible={modalVisible}
         transparent
         animationType="fade"
         onRequestClose={() => setModalVisible(false)}
       >
-        <TouchableOpacity 
-          style={styles.modalOverlay} 
-          activeOpacity={1} 
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          activeOpacity={1}
           onPress={() => setModalVisible(false)}
         >
-          <TouchableOpacity 
-            style={styles.modalContent} 
-            activeOpacity={1}
-          >
-            {/* Хедер модалки с крестиком */}
+          <TouchableOpacity style={styles.modalContent} activeOpacity={1}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Select the currency</Text>
-              <TouchableOpacity 
-                style={styles.closeBtn} 
+              <TouchableOpacity
+                style={styles.closeBtn}
                 onPress={() => setModalVisible(false)}
               >
                 <Ionicons name="close" size={22} color="#1C1C1E" />
               </TouchableOpacity>
             </View>
 
-            {/* Список валют */}
             <ScrollView style={styles.modalList} showsVerticalScrollIndicator={false}>
               {CURRENCIES.map((curr) => {
                 const currentFieldVal = selectingField === 'from' ? fromCurrency : toCurrency;
