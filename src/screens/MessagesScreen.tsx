@@ -54,7 +54,7 @@ export default function MessagesScreen() {
           <Ionicons name="mail" size={18} color="#FFFFFF" />
           <Text style={styles.tabActiveText}>Message</Text>
         </View>
-        <TouchableOpacity onPress={() => router.push('/language' as any)} style={styles.tabIcon}>
+        <TouchableOpacity onPress={() => router.push('/settings' as any)} style={styles.tabIcon}>
           <Ionicons name="settings-outline" size={24} color="#7D848F" />
         </TouchableOpacity>
       </View>

@@ -27,7 +27,6 @@ const CATEGORIES = [
     iconFamily: 'Ionicons',
     color: '#FF4267',
     bg: '#FFEBF0',
-
   },
   {
     id: '3',
@@ -105,14 +104,14 @@ export default function HomeScreen() {
       {/* Верхний синий хедер */}
       <View style={styles.header}>
         <View style={styles.userInfoRow}>
-  <View style={styles.avatarPlaceholder}>
-    <Text style={styles.avatarLetter}>Н</Text>
-  </View>
-  <View style={styles.greetingContainer}>
-    <Text style={styles.welcomeSub}>Қош келдіңіз,</Text>
-    <Text style={styles.greetingText}>Нұркелді</Text>
-  </View>
-</View>
+          <View style={styles.avatarPlaceholder}>
+            <Text style={styles.avatarLetter}>Н</Text>
+          </View>
+          <View style={styles.greetingContainer}>
+            <Text style={styles.welcomeSub}>Қош келдіңіз,</Text>
+            <Text style={styles.greetingText}>Нұркелді</Text>
+          </View>
+        </View>
 
         {/* Колокольчик с уведомлением */}
         <TouchableOpacity style={styles.bellButton} activeOpacity={0.7}>
@@ -121,8 +120,8 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView 
-        contentContainerStyle={styles.scrollContent} 
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
         {/* Карточка Kaspi Gold / Mastercard */}
@@ -145,7 +144,7 @@ export default function HomeScreen() {
             <View style={styles.cardBottomRow}>
               {/* Баланс в тенге */}
               <Text style={styles.cardBalance}>845 600 ₸</Text>
-              
+
               {/* Фирменный логотип Mastercard (два круга) */}
               <View style={styles.mastercardLogo}>
                 <View style={[styles.mcCircle, styles.mcRed]} />
@@ -161,16 +160,16 @@ export default function HomeScreen() {
         {/* Сетка категорий 3x3 */}
         <View style={styles.categoriesGrid}>
           {CATEGORIES.map((cat) => (
-  <TouchableOpacity
-    key={cat.id}
-    style={styles.categoryItem}
-    activeOpacity={0.7}
-    onPress={() => {
-      if (cat.id === '2') {
-        router.push('/transfer' as any); // ✅ открывает экран перевода
-      }
-    }}
-  >
+            <TouchableOpacity
+              key={cat.id}
+              style={styles.categoryItem}
+              activeOpacity={0.7}
+              onPress={() => {
+                if (cat.id === '2') {
+                  router.push('/transfer' as any); // ✅ открывает экран перевода
+                }
+              }}
+            >
               <View style={[styles.categoryIconWrap, { backgroundColor: cat.bg }]}>
                 {renderCategoryIcon(cat)}
               </View>
@@ -182,46 +181,46 @@ export default function HomeScreen() {
 
       {/* Нижняя панель навигации */}
       <View style={styles.bottomTabBar}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={[styles.tabButton, activeTab === 'home' && styles.activeTabPill]}
           onPress={() => setActiveTab('home')}
         >
-          <Ionicons 
-            name="home" 
-            size={18} 
-            color={activeTab === 'home' ? '#FFFFFF' : '#898989'} 
+          <Ionicons
+            name="home"
+            size={18}
+            color={activeTab === 'home' ? '#FFFFFF' : '#898989'}
           />
           {activeTab === 'home' && (
             <Text style={styles.activeTabText}>Басты бет</Text>
           )}
         </TouchableOpacity>
 
-        <TouchableOpacity 
-  style={styles.tabButton} 
-  onPress={() => router.push('/search' as any)}
->
-  <Ionicons name="search-outline" size={22} color="#898989" />
-</TouchableOpacity>
-
-        <TouchableOpacity 
-          style={styles.tabButton} 
-          onPress={() => router.push('/messages' as any)} 
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => router.push('/search' as any)}
         >
-          <Ionicons 
-            name="mail-outline" 
-            size={22} 
-            color={activeTab === 'mail' ? '#3629B7' : '#898989'} 
+          <Ionicons name="search-outline" size={22} color="#898989" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => router.push('/messages' as any)}
+        >
+          <Ionicons
+            name="mail-outline"
+            size={22}
+            color={activeTab === 'mail' ? '#3629B7' : '#898989'}
           />
         </TouchableOpacity>
 
-        <TouchableOpacity 
-          style={styles.tabButton} 
-          onPress={() => setActiveTab('settings')}
+        <TouchableOpacity
+          style={styles.tabButton}
+          onPress={() => router.push('/settings' as any)}
         >
-          <Ionicons 
-            name="settings-outline" 
-            size={22} 
-            color={activeTab === 'settings' ? '#3629B7' : '#898989'} 
+          <Ionicons
+            name="settings-outline"
+            size={22}
+            color={activeTab === 'settings' ? '#3629B7' : '#898989'}
           />
         </TouchableOpacity>
       </View>
@@ -247,7 +246,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
- avatarPlaceholder: {
+  avatarPlaceholder: {
     width: 44,
     height: 44,
     borderRadius: 22,

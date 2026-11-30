@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9b71f4d5-ed85-4952-afb9-2173903daa12" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/app/branch.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/change-password-success.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/change-password.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/exchange-rate.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/exchange.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/forgot-password.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/interest-rate.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/language.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/message-chat.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/messages.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/search.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/signup.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/transfer-confirm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/transfer.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/verify-code.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/BranchScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/ChangePasswordScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/ChangePasswordSuccessScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/ExchangeRateScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/ExchangeScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/ForgotPasswordScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/HomeScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/InterestRateScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/LanguageScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/MessageChatScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/MessagesScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/SearchScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/SignInScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/SignUpScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/TransferConfirmScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/TransferScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/screens/VerifyCodeScreen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/services/bankApi.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/services/messagesData.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SignInScreen.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ThreeSignUpScreen.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TwoSignUpScreen.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/_layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/app-tabs.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/app-tabs.tsx" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3KukkVfVXUYeXsWoqyb9FOnih2L" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CidrDebugProfileConversion": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "Merging main",
+    "kotlin-language-version-configured": "true",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9b71f4d5-ed85-4952-afb9-2173903daa12" name="Changes" comment="" />
+      <created>1792414985866</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792414985866</updated>
+    </task>
+    <servers />
+  </component>
+</project>
